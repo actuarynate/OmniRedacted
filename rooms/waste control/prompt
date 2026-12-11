@@ -1,0 +1,81 @@
+```markdown
+# Blender 3D Scene & GLB Production Specification: Radioactive & Biological Waste Processing Control Room
+
+## 1. Scene Overview & Reference
+- **Source Reference:** Equirectangular 360° Panorama (uploaded control room reference image)
+- **Environment Type:** Industrial radioactive and biological waste processing facility control room with observation bays
+- **Target Deliverable:** Web-ready, single-mesh, single-material **glTF 2.0 (`.glb`)** 3D environment
+- **Scale & Units:** Metric (`1.0` Blender unit = `1 meter`), strictly adhering to real-world proportions and glTF linear meter standards[cite: 2]
+
+---
+
+## 2. Room Shell & Architectural Dimensions
+- **Footprint & Shape:** Rectangular/slightly trapezoidal industrial control room, approx. `8.5m (W) × 7.0m (D)` with a `~3.2m` ceiling height.
+- **Ceiling:**
+  - Suspended acoustic grid ceiling with light-gray tiles and recessed fluorescent troffer light panels (`3×` illuminated panels along the main axis, plus `2×` unlit panels).
+- **Walls:**
+  - **12 o'clock (Front Wall):** Matte institutional cool light-gray upper wall (`#9DA6AD`) with a darker slate-gray lower dado wainscot (`#5D6770`) separated by a subtle trim rail.
+  - **9 o'clock (Left Observation Wall):** Large, multi-pane reinforced observation window (`~4.5m` wide) set into a heavy dark steel frame above a projecting concrete/metal sill (`~0.85m` height), overlooking an adjacent spent-fuel / radioactive waste cooling pool bay.
+  - **3 o'clock (Right Observation Wall):** Medium two-pane reinforced observation window set into a dark steel frame overlooking an adjacent high-temperature biological/industrial incinerator furnace chamber.
+  - **5 o'clock (Right-Rear Entry Wall):** Heavy steel containment/airlock door painted slate blue-gray (`#586A78`) with a central black biohazard symbol decal, a yellow-and-black hazard-striped lower louver vent, lever handle, light switch panel, and a red circular alarm strobe mounted above the frame.
+- **Flooring:**
+  - Seamless speckled blue-gray commercial vinyl/epoxy flooring (`#4B5B68`) overlaid with a dark charcoal anti-fatigue floor mat (`#26292E`) contoured beneath the central operator console and chairs[cite: 2].
+
+---
+
+## 3. Key Assets, Observation Bays & Spatial Layout (360° Clockwise)
+- **12 o'clock (Center — Hero Operator Console & Front Wall):**
+  - **Curved Operator Desk:** Wide, semi-circular/boomerang-shaped light-gray laminate console table (`~4.2m` span, `0.78m` height) supported by central rectangular pedestal legs.
+  - **Control Panels & Monitors:** Angled modular hardware switchboards with tactile buttons, dials, and status indicators recessed into the desktop, paired with `4×` widescreen CCTV/telemetry monitors on the left/center and `1×` larger industrial diagnostic display on the right, plus keyboards, loose technical paper sheets, and a mug.
+  - **Operator Chairs (`2×`):** Ergonomic dark navy-blue fabric swivel task chairs on 5-star caster bases positioned at the left and right workstation bays.
+  - **Front Wall Projection Screen:** Large wall-mounted pull-down/fixed projection screen displaying a green wireframe schematic/piping diagram (`P&ID` system map), flanked on the far left corner by a tall potted green indoor plant (`Ficus`-style) and on the far right corner by a slim gray metal utility cabinet.
+- **3 o'clock (Right — Incinerator Observation Window & PPE Corner):**
+  - **Furnace View (Baked/Low-Poly Exterior Diorama):** Visible through the right window—an industrial brick-and-steel rotary kiln / incinerator furnace with a glowing orange-amber firebox (`#E86A17`) and overhead piping.
+  - **Hazmat Gear & Locker:** Slim gray metal locker bearing a yellow radioactive/hazard triangle sign, next to a full-body bright yellow hooded hazmat/radiation suit (`#D8B11E`) hanging on a wall rack with a mounted ventilation/bracket fixture above it.
+- **5 o'clock to 6 o'clock (Right-Rear & Back Seam):**
+  - Biohazard containment door (`5 o'clock`), wrapping cleanly into uninterrupted gray painted wall with dado rail, acoustic ceiling grid, and speckled blue-gray floor (`6 o'clock` rear viewpoint).
+- **9 o'clock (Left — Radioactive Cooling Pool Observation Bay):**
+  - **Cooling Pool Diorama (Baked/Low-Poly Exterior Bay):** Visible through the large curved-perspective observation window—a deep illuminated water basin (`#1A759F` / `#48CAE4` Cherenkov/underwater floodlight cyan-blue glow) lined with grid-patterned spent-fuel/waste storage racks, catwalks, guardrails, and an overhead yellow gantry crane bridge[cite: 2].
+
+---
+
+## 4. Mesh Quality & Topology Standards
+- **Polygon Efficiency:** Use only as much geometry as necessary to accurately represent silhouettes and architectural contours; keep exterior bay details (cooling pool racks, gantry crane, incinerator furnace) lightweight and low-poly behind the observation glass.
+- **Manifold & Clean Normals:** Zero inverted normals (verify `Face Orientation` is uniformly blue), zero overlapping/coplanar faces, and no stray vertices or non-manifold edges.
+- **Scene Consolidation:** Model components in organized working collections (`01_Room_Shell`, `02_Operator_Console`, `03_Props_PPE`, `04_Exterior_Bays`), then **join (`Ctrl+J`) all meshes into a single unified object** prior to UV packing and final export.
+
+---
+
+## 5. UV Layout & Texel Density Rules
+- **Single Texture Atlas:** All UV shells across the entire combined 3D model must be mapped onto **one unified texture atlas** positioned strictly within the `0–1` (`1:1`) UV square.
+- **Manual Unwrapping & Seams:** Unwrap shells manually using deliberate seams placed along natural architectural and material boundaries (wall corners, window frames, console bevels, door trim). **Do not use automated/Smart UV Project** unwrapping.
+- **Zero Overlap:** Ensure zero overlapping UV islands so baked lighting and Ambient Occlusion remain artifact-free.
+- **Prioritized Texel Density:** Allocate larger UV space to high-detail focal elements (console control panels, monitor screens, schematic projection display, biohazard door signage, hazmat suit, and observation window views) and proportionally smaller UV space to low-detail surfaces (acoustic ceiling tiles, plain wall sections, floor expanses, and underside geometry) so no text, buttons, or gauges appear blurry or pixelated.
+
+---
+
+## 6. PBR Material, Baking & Texture Optimization
+- **Single-Material Assignment:** Assign **exactly one Principled BSDF PBR material** to the final combined mesh upon export.
+- **Baked Lighting & Ambient Occlusion:**
+  - Bake realistic **Ambient Occlusion (AO)** shadows from the full scene geometry (under the curved console, beneath swivel chairs, inside window recesses, behind the hazmat suit, and in ceiling/wall corners) and connect via the `glTF Material Output` node in Blender.
+  - Bake the multi-source lighting atmosphere into the texture maps: cool overhead fluorescent room fill (`5000K`), cyan-blue underwater pool glow from the left window, warm orange incinerator glow from the right window, and subtle screen/schematic self-illumination (`Emissive` map).
+- **Texture Resolution & File Format:**
+  - Export all baked PBR maps (`Base Color`, `Normal`, `Roughness`, `Metallic`, `Ambient Occlusion`, and `Emissive`) at **`2048 × 2048 px` (2K) or smaller**.
+  - Convert all opaque texture maps to **`.jpg` (at ~60% quality) or `.webp`** to keep the `.glb` file size compact.
+  - If semi-transparent observation window glass is included via alpha blending, export the `Base Color` texture as an optimized **`.png`** (2K or less); otherwise, bake the window reflections directly onto opaque glass planes to keep every texture in `.jpg`/`.webp` format[cite: 2].
+
+---
+
+## 7. Origin, Transforms & GLB Export Checklist
+1. **Model Origin & Placement:** Position the combined model so its lowest base plane (the floor bottom) rests flat on `Z = 0` at the world grid origin `(0.0, 0.0, 0.0)`, with the pivot/rotation point centered at the model's base.
+2. **Freeze Transforms:** Apply all Location, Rotation, and Scale transforms (`Ctrl+A → All Transforms`) so Location = `(0, 0, 0)`, Rotation = `(0, 0, 0)`, and Scale = `(1, 1, 1)`.
+3. **Clear History / Modifiers:** Apply all active modifiers and clear modifier/construction history so clean static mesh data remains.
+4. **Export Settings (`File → Export → glTF 2.0 (.glb)`):**
+   - **Format:** `glTF Binary (.glb)`
+   - **Include:** Selected Objects (the single merged scene mesh)
+   - **Transform:** `+Y Up` enabled
+   - **Data → Mesh:** Apply Modifiers, UVs, Normals enabled
+   - **Data → Material:** Materials `Export`, Images `Automatic` (embedding the optimized 2K JPG/WEBP/PNG textures)
+   - **Compression:** Optional Draco mesh compression enabled for web delivery.
+
+```
