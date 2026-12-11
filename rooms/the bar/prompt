@@ -1,0 +1,84 @@
+# Blender 3D Scene & GLB Production Specification: Subterranean Vaulted Speakeasy Bar
+
+## 1. Scene Overview & Reference
+- **Source Reference:** Equirectangular 360° Panorama (`ydjWwg8vj32` / uploaded reference image)
+- **Environment Type:** Historic subterranean vaulted cellar bar / Victorian-Gothic speakeasy lounge
+- **Target Deliverable:** Web-ready, single-mesh, single-material **glTF 2.0 (`.glb`)** 3D environment
+- **Scale & Units:** Metric (`1.0` Blender unit = `1 meter`), strictly adhering to real-world proportions and glTF linear meter standards
+
+---
+
+## 2. Room Shell & Architectural Dimensions
+- **Footprint & Shape:** Elongated rectangular vaulted cellar, approx. `14.0m (L) × 7.5m (W)`.
+- **Ceiling & Walls (Barrel Vault):**
+  - Continuous semi-circular/elliptical barrel-vaulted ceiling springing from low vertical side walls (`~1.6m` springline height) to a central apex of `~3.8m`.
+  - Low-to-mid-poly arched mesh capturing the macro curvature and structural arch ribs, relying on baked Normal and Ambient Occlusion maps (rather than dense subdivisions) for rough-hewn stone and mortar relief.
+- **Architectural Openings & Archways:**
+  - **Far-Left Corridor (10 o'clock):** Deep arched stone passageway leading into a dimly lit back room, framed with dark wood molding.
+  - **Far-End Wall (2 o'clock):** Recessed brick/stone archway housing a built-in arched wooden liquor cabinet.
+- **Flooring:**
+  - Wide-plank dark aged oak hardwood running lengthwise across the room footprint.
+
+---
+
+## 3. Key Assets & Spatial Layout (360° Clockwise from Center)
+- **12 o'clock (Center / Left-of-Center — Hero Main Bar):**
+  - **Main Bar Counter:** Curved-nose mahogany bar (`~6.5m` length, `1.05m` height) with beveled bullnose edge, carved front pilasters/corbels, and brass foot rail.
+  - **Bar Stools (~10×):** Cylindrical drum stools in dark espresso tufted leather with brass nailhead trim and turned dark wood legs, arranged around the curved nose and straight run.
+  - **Back-Bar & Overhead Angled Canopy Mirror:** Dark carved wood shelving unit stocked with liquor bottles and glassware, topped by a recessed arched wooden canopy housing an angled mirror panel.
+  - **Bar Top Props:** Ornate bronze winged-figure candelabra on the front curve, decanters, bitters bottles, and candle votives.
+- **2 o'clock (Far End of Bar):**
+  - Arched wooden display credenza/cabinet set into the end wall, topped with small bronze winged figurines.
+- **3 o'clock to 5 o'clock (Right Lounge & Wall):**
+  - **Curio Display Cabinet:** Tall dark wood glass-front cabinet filled with bottles, topped with bronze winged-angel statues.
+  - **Wall Banquette:** Long built-in dark brown button-tufted leather booth seating along the right stone wall.
+  - **Lounge Seating:** 3–4 round dark wood pedestal cocktail tables (`~0.6m` diameter) surrounded by matching tufted leather drum ottomans/stools.
+  - **Wall Decor:** Cluster of 6 small vintage dark-framed artworks hung asymmetrically on the stone wall above the banquette.
+- **6 o'clock (Rear Seam):**
+  - Continuous wrapping of the dark oak floor, vaulted ceiling, and right-side banquette/seating area around the rear viewpoint.
+- **8 o'clock to 10 o'clock (Left Lounge & Alcove):**
+  - **Left Banquette & Tables:** Matching button-tufted leather booth seating, round cocktail tables, and tufted drum stools.
+  - **Left Display Cabinets & Brick Niche:** Pair of dark wood glass display cabinets topped with bronze winged statuettes next to a framed exposed-brick doorway/niche adjacent to the arched corridor.
+- **Ceiling Fixtures (3×):**
+  - Three multi-tiered crystal chandeliers suspended along the vault apex (left lounge, far end, and right lounge)[cite: 1].
+
+---
+
+## 4. Mesh Quality & Topology Standards
+- **Polygon Efficiency:** Use only as much geometry as necessary to accurately represent silhouettes and structural contours; keep repetitive props (bottles, stools, chandelier crystals) lightweight and clean.
+- **Manifold & Clean Normals:** Zero inverted normals (verify `Face Orientation` is uniformly blue), zero overlapping/coplanar faces, and no stray vertices or non-manifold edges.
+- **Scene Consolidation:** Model parts in organized working collections (`01_Architecture`, `02_Bar`, `03_Furniture`, `04_Props`), then **join (`Ctrl+J`) all meshes into a single unified object** prior to UV packing and final export.
+
+---
+
+## 5. UV Layout & Texel Density Rules
+- **Single Texture Atlas:** All UV shells across the entire combined 3D model must be mapped onto **one unified texture atlas** positioned strictly within the `0–1` (`1:1`) UV square.
+- **Manual Unwrapping & Seams:** Unwrap shells manually using deliberate seams placed along natural architectural and material boundaries (corners, trim edges, underside of furniture). **Do not use automated/Smart UV Project** unwrapping.
+- **Zero Overlap:** Ensure zero overlapping UV islands so baked lighting and Ambient Occlusion remain artifact-free.
+- **Prioritized Texel Density:** Allocate larger UV space to high-detail focal assets (hero curved bar, candelabra, tufted leather stools, bottle labels, framed art) and proportionally smaller UV space to smooth or low-detail surfaces (floor planks, underside geometry, plain backing panels) so no visible areas appear blurry or pixelated.
+
+---
+
+## 6. PBR Material, Baking & Texture Optimization
+- **Single-Material Assignment:** Assign **exactly one Principled BSDF PBR material** to the final combined mesh upon export.
+- **Baked Lighting & Ambient Occlusion:**
+  - Bake realistic **Ambient Occlusion (AO)** shadows from the full scene geometry (under tables, beneath bar overhangs, inside bottle shelves, and within stone crevices) and multiply/pack into the texture workflow (`glTF Material Output` node for AO in Blender) to ground every object.
+  - Bake warm tungsten/candlelight highlights (`2200K–2700K` palette from chandeliers, back-bar shelf strips, and candelabra) into the diffuse/emissive maps as needed for mobile/web viewer performance.
+- **Texture Resolution & File Format:**
+  - Export all baked PBR maps (`Base Color`, `Normal`, `Roughness`, `Metallic`, `Ambient Occlusion`, and optional `Emissive`) at **`2048 × 2048 px` (2K) or smaller**.
+  - Convert opaque texture maps to **`.jpg` (at ~60% quality) or `.webp`** to minimize `.glb` file size.
+  - If glass transparency (liquor bottles, display cabinet panes) is included via alpha blending/masking, export the `Base Color` map as an optimized **`.png`** (2K or less)[cite: 1].
+
+---
+
+## 7. Origin, Transforms & GLB Export Checklist
+1. **Model Origin & Placement:** Position the combined model so its lowest base plane (the floor bottom) rests flat on `Z = 0` at the world grid origin `(0.0, 0.0, 0.0)`, with the pivot/rotation point centered at the model's base.
+2. **Freeze Transforms:** Apply all Location, Rotation, and Scale transforms (`Ctrl+A → All Transforms`) so Location = `(0, 0, 0)`, Rotation = `(0, 0, 0)`, and Scale = `(1, 1, 1)`.
+3. **Clear History / Modifiers:** Apply all active modifiers and clear modifier/construction history so clean static mesh data remains.
+4. **Export Settings (`File → Export → glTF 2.0 (.glb)`):**
+   - **Format:** `glTF Binary (.glb)`
+   - **Include:** Selected Objects (the single merged scene mesh)
+   - **Transform:** `+Y Up` enabled
+   - **Data → Mesh:** Apply Modifiers, UVs, Normals enabled
+   - **Data → Material:** Materials `Export`, Images `Automatic` (embedding the optimized 2K JPG/WEBP/PNG textures)
+   - **Compression:** Optional Draco mesh compression enabled for web delivery.
