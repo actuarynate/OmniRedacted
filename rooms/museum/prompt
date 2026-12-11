@@ -1,0 +1,80 @@
+# Blender 3D Scene & GLB Production Specification: Castle Hall Esoteric & Occult History Museum
+
+## 1. Scene Overview & Reference
+- **Theme & Concept:** Historic European castle great hall converted into a classic curatorial museum exhibiting three interconnected thematic collections: **Ancient Astronaut / "Ancient Aliens" Artifacts**, **The Book of Enoch (Qumran Cave 4 Dead Sea Scroll Fragments)**, and **Succubus & Night-Demon Mythology**.
+- **Target Deliverable:** Web-ready, single-mesh, single-material **glTF 2.0 (`.glb`)** 3D environment
+- **Scale & Units:** Metric (`1.0` Blender unit = `1 meter`), strictly adhering to real-world architectural proportions and glTF linear meter standards
+
+---
+
+## 2. Room Shell & Castle Architectural Dimensions
+- **Footprint & Shape:** Grand rectangular medieval-to-Renaissance castle gallery hall, approx. `15.0m (L) × 8.5m (W)`, with a `~5.2m` vaulted ceiling height.
+- **Ceiling & Upper Structure:**
+  - Ribbed Gothic-Romanesque stone groin vaults (`#8B8175`) supported by engaged ashlar limestone wall piers and corbels (`#6E655B`), with heavy dark oak tie-beams spanning the upper bays.
+- **Walls & Windows:**
+  - **Perimeter Walls:** Coursed rough-dressed limestone blocks (`#7D7469`) with warm aged lime mortar joints, accented at the base by `1.1m`-tall dark carved oak wainscoting (`#2B1C12`).
+  - **9 o'clock (Left Wall):** Two tall, deeply splayed Gothic lancet/arched mullioned windows (`3.2m` tall) fitted with diamond-leaded antique glass panes, casting soft cool twilight-blue shafts of ambient light across the stone floor.
+  - **6 o'clock (Rear Entry Wall):** Heavy studded oak double-portal doors set inside a pointed stone arch surround, flanked by velvet museum stanchion ropes (`#5C161E`) and brass posts.
+- **Flooring:**
+  - Large, worn geometric flagstones in alternating charcoal slate (`#34373B`) and warm buff limestone (`#6D6458`), with a central woven burgundy-and-gold museum runner carpet (`#4A181E`) running down the main aisle.
+
+---
+
+## 3. Thematic Exhibit Zones & Spatial Layout (360° Clockwise)
+- **12 o'clock (Center-Front Apse — Hero Exhibit: *The Book of Enoch & Qumran Cave 4*):**
+  - **Climate-Controlled Central Rotunda Vitrine:** Octagonal dark mahogany and brass museum display pedestal (`1.8m` diameter, `1.15m` base height) topped with a sloped anti-reflective glass case (`~0.85m` tall) under a focused warm museum spotlight (`3000K`).
+  - **Scroll & Manuscript Artifacts:**
+    - Replica weathered parchment fragments (`4Q201`–`4Q212` *Book of the Watchers* & *Astronomical Book* Aramaic script) mounted on archival linen backing boards with small brass plaque labels.
+    - Terracotta cylindrical Qumran scroll jar (`~0.65m` tall) with a conical lid resting beside an open illuminated Latin/Ethiopic codex displaying celestial sphere diagrams of the Watchers.
+  - **Backdrop:** Tall carved stone tapestry/arch niche featuring a woven medieval-style astrological chart of the Enochian heavens and fallen stars.
+
+- **2 o'clock to 4 o'clock (Right Wing — *Ancient Astronaut / Paleo-Contact Artifacts*):**
+  - **Free-Standing Pedestal Vitrines (`3×`):** Dark walnut and aged-brass glass display cases (`0.9m × 0.9m × 2.1m`) spaced evenly along the right aisle, each with internal top-down LED puck lighting and museum placard cards:
+    1. **Palenque Sarcophagus Lid Relief Replica:** Carved limestone tablet (`1.2m × 0.75m`) mounted on an angled iron easel, depicting the Mayan ruler K'inich Janaab' Pakal surrounded by intricate cosmic/mechanical glyph borders.
+    2. **Pre-Columbian "Ancient Flyer" Gold Relics & Dogū Figurine:** Velvet-lined jewelry risers displaying miniature Quimbaya golden zoomorphic/delta-wing pendants (`#D4AF37`), a sculpted clay Jōmon *Dogū* "goggle-eyed" statuette (`0.35m` tall), and an Assyrian winged-disc cylinder seal with rolled clay impression.
+    3. **Sumerian Anunnaki & Nazca Geoglyph Plaques:** Carved basalt relief stele of a winged apkallu figure holding a pine-cone and bucket, paired with an etched copper astronomical planisphere.
+  - **Right Wall Display:** Large framed sepia archaeological plates and elevation drawings of Puma Punku H-blocks and Egyptian Dendera light-bulb reliefs.
+
+- **8 o'clock to 10 o'clock (Left Wing — *Succubus, Lilith & Night-Demon Mythology*):**
+  - **Gothic Alcove & Bronze Sculpture:** Between the two tall leaded-glass castle windows, a dark-draped crimson velvet alcove (`#3B0D14`) houses a dramatic dark-patinated bronze statue (`1.75m` tall on a black marble plinth) of a winged nocturnal demoness/Lilith figure with curved horns, feathered wings, and claw-like talons.
+  - **Reliquary & Grimoire Vitrines (`2×`):**
+    1. **Demonological Grimoires & Woodcuts:** Sloped glass table case containing open leather-bound Renaissance folios (*Malleus Maleficarum* and *Compendium Maleficarum* style) with inked woodcut illustrations of incubi/succubi, brass astrolabes, and wax-sealed parchment talismans.
+    2. **Mesopotamian Lamashtu / Burney Relief Plaque & Amulets:** Baked-terracotta high-relief plaque (`0.5m` tall) depicting the winged goddess of the night flanked by owls and lions, alongside silver apotropaic protection amulets, iron sleep-warding rings, and antique apothecary sleep-draught vials.
+  - **Left Wall Display:** Oil paintings in ornate gilt frames depicting Victorian-Gothic *Nightmare* / *Incubus* scenes illuminated by brass picture lights.
+
+- **Lighting Fixtures (Architectural & Exhibit):**
+  - **Wrought-Iron Castle Chandeliers (`2×`):** Suspended from the central vault bosses—blackened wrought-iron wheel chandeliers (`1.8m` diameter) fitted with warm candle-flame bulbs (`2400K`).
+  - **Track Spotlights:** Discreet matte-black museum track rails mounted along the upper stone cornices, aiming tight pools of `3000K` gallery light onto each vitrine and wall relief.
+
+---
+
+## 4. Mesh Quality & Topology Standards
+- **Polygon Efficiency:** Use only as much geometry as necessary to accurately represent silhouettes and structural contours; keep repetitive architectural elements (stone ribs, chandelier candles, stanchions) and small display artifacts lightweight and clean.
+- **Manifold & Clean Normals:** Zero inverted normals (verify `Face Orientation` is uniformly blue), zero overlapping/coplanar faces, and no stray vertices or non-manifold edges.
+- **Scene Consolidation:** Model parts in organized working collections (`01_Castle_Shell`, `02_Enoch_Centerpiece`, `03_Ancient_Aliens_Wing`, `04_Succubus_Wing`, `05_Lighting_Props`), then **join (`Ctrl+J`) all meshes into a single unified object** prior to UV packing and final export.
+
+---
+
+## 5. UV Layout & Texel Density Rules
+- **Single Texture Atlas:** All UV shells across the entire combined 3D model must be mapped onto **one unified texture atlas** positioned strictly within the `0–1` (`1:1`) UV square.
+- **Manual Unwrapping & Seams:** Unwrap shells manually using deliberate seams placed along natural architectural and material boundaries (stone pier corners, wainscoting trim, vitrine frame edges, sculpture base seams). **Do not use automated/Smart UV Project** unwrapping.
+- **Zero Overlap:** Ensure zero overlapping UV islands so baked lighting and Ambient Occlusion remain artifact-free.
+- **Prioritized Texel Density:** Allocate larger UV space to high-detail focal artifacts and readable graphics (Dead Sea Scroll fragments, Palenque relief, Quimbaya gold relics, bronze succubus statue, grimoire pages, museum placards, and framed paintings) and proportionally smaller UV space to repetitive masonry walls, flagstone floors, and vault ceilings so no inscriptions or artifacts appear blurry or pixelated.
+
+---
+
+## 6. PBR Material, Baking & Texture Optimization
+- **Single-Material Assignment:** Assign **exactly one Principled BSDF PBR material** to the final combined mesh upon export.
+- **Baked Lighting & Ambient Occlusion:**
+  - Bake realistic **Ambient Occlusion (AO)** shadows from the full scene geometry (under vitrine bases, beneath wall wainscoting, inside stone vault ribs, around carved reliefs, and in window splays) and connect via the `glTF Material Output` node in Blender.
+  - Bake the museum's dramatic theatrical lighting into the maps: warm wrought-iron chandelier ambiance (`2400K`), crisp directional gallery spotlights (`3000K`) highlighting the artifacts, cool twilight-blue fill from the Gothic leaded windows, and subtle self-illuminated vitrine strips (`Emissive` map).
+- **Texture Resolution & File Format:**
+  - Export all baked PBR maps (`Base Color`, `Normal`, `Roughness`, `Metallic`, `Ambient Occlusion`, and `Emissive`) at **`2048 × 2048 px` (2K) or smaller**.
+  - Convert all opaque texture maps to **`.jpg` (at ~60% quality) or `.webp`** to optimize `.glb` file size.
+  - If semi-transparent display case glass and leaded window panes are included via alpha blending, export the `Base Color` texture as an optimized **`.png`** (2K or less); otherwise, bake subtle glass reflections directly onto opaque glass surfaces so every texture remains in `.jpg`/`.webp` format.
+
+---
+
+## 7. Origin, Transforms & GLB Export Checklist
+1. **Model Origin & Placement:** Position the combined model so its lowest base plane (the flagstone floor bottom) rests flat on `Z = 0` at the world grid origin `(0.0, 0.0, 0.0)`, with the pivot/rotation point centered at the model's base.
+2. **Freeze Transforms:** Apply all Location, Rotation, and Scale transforms (`Ctrl+A → All Transforms`) so Location = `(0, 0, 0)`,
