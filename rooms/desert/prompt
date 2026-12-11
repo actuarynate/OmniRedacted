@@ -1,0 +1,78 @@
+```markdown
+# Blender 3D Scene & GLB Production Specification: Desert Sandstone Pictograph Cliff & Night Sky Clearing
+
+## 1. Scene Overview & Reference
+- **Source Reference:** Equirectangular 360° Panorama (uploaded desert night scene reference image)
+- **Environment Type:** Arid high-desert sandstone outcrop and archaeological pictograph clearing at night under a Milky Way arch and faint horizon airglow/aurora
+- **Target Deliverable:** Web-ready, single-mesh, single-material **glTF 2.0 (`.glb`)** 3D environment
+- **Scale & Units:** Metric (`1.0` Blender unit = `1 meter`), strictly adhering to real-world proportions and glTF linear meter standards[cite: 3]
+
+---
+
+## 2. Terrain Shell & Architectural/Geological Dimensions
+- **Footprint & Shape:** Circular/elliptical desert clearing (`~18.0m` diameter playable ground zone) enclosed by a rising sandstone cliff face on one side and low boulder ridges around the perimeter, capped by an inverted hemispherical sky dome (`~45.0m` radius) for self-contained `.glb` sky rendering.
+- **Ground Terrain:**
+  - Compacted reddish-brown desert dirt and fine sand (`#4E3A2C`) with gentle undulations, subtle foot-trail depressions on the left side (`8 o'clock` to `10 o'clock`), and scattered gravel/pebble relief baked into the normal map.
+- **Hero Sandstone Cliff / Dome (11 o'clock to 2 o'clock):**
+  - Massive weathered Navajo/Wingate-style tan-ochre sandstone monolith (`~14.0m` wide, `~6.5m` tall) rising behind a talus slope of fallen boulders.
+  - Features horizontal sedimentary bedding planes, vertical fracture lines, and recessed dark red-ochre Barrier Canyon–style anthropomorphic pictographs (tall elongated figures with subtle upper geometric motifs) painted across the central vertical face.
+- **Sky Dome Geometry:**
+  - Large inward-facing low-poly hemisphere welded cleanly below the horizon line so the night sky, Milky Way arch, starfield, and horizon green/amber airglow render reliably inside any `.glb` viewer without requiring an external HDRI.
+
+---
+
+## 3. Key Assets, Natural Props & Spatial Layout (360° Clockwise)
+- **12 o'clock (Center Foreground — Stone Fire Ring):**
+  - Low circular stone fire pit (`~1.2m` outer diameter, `~0.25m` height) constructed from stacked irregular sandstone cobbles surrounding a bed of dark gray ash, charred wood embers, and small gravel.
+- **12 o'clock to 2 o'clock (Midground & Cliff Base — Talus Boulders):**
+  - Cluster of large, angular fractured sandstone blocks (`0.6m` to `1.5m` across) resting along the sloped base of the pictograph cliff, featuring sharp cleaved faces and warm ochre-brown weathering.
+- **3 o'clock to 5 o'clock (Right Perimeter — Desert Scrub & Outcrops):**
+  - Medium rounded sandstone boulders (`0.8m–1.4m` tall) framing the right horizon, interspersed with low sagebrush/rabbitbrush desert shrubs (`#3A463B`) and flat stepping-stone rocks near the foreground.
+- **6 o'clock (Behind Camera — Rear Clearing Seam):**
+  - Continuous desert dirt floor, scattered flat rocks, and low perimeter scrub/boulder ridge wrapping cleanly around the rear viewpoint (`6 o'clock`).
+- **8 o'clock to 10 o'clock (Left Path & Pictograph Boulder):**
+  - **Dirt Footpath (`9 o'clock`):** Packed sandy trail winding away toward the distant rocky horizon.
+  - **Angled Foreground Boulder (`10:30`):** Prominent wedge-shaped vertical sandstone slab (`~1.8m` tall) positioned left-of-center in the midground, bearing faint pale circular/geometric petroglyph/pictograph markings on its flat inner face.
+  - **Desert Vegetation:** Clusters of low, dusty sage-green desert bushes (`~0.4m–0.7m` tall) flanking both sides of the footpath.
+
+---
+
+## 4. Mesh Quality & Topology Standards
+- **Polygon Efficiency:** Use only as much geometry as necessary to accurately capture the cliff silhouette, angular talus boulders, fire ring stones, and terrain contours; represent distant horizon ridges and fine rock stratification via baked Normal maps rather than dense subdivisions.
+- **Manifold & Clean Normals:** Zero inverted normals (verify `Face Orientation` is uniformly blue, including the inward-facing sky dome), zero overlapping/coplanar faces, and no stray vertices or non-manifold edges.
+- **Scene Consolidation:** Model elements in organized working collections (`01_Terrain_SkyDome`, `02_Pictograph_Cliff`, `03_Boulders_FirePit`, `04_Desert_Foliage`), then **join (`Ctrl+J`) all meshes into a single unified object** prior to UV packing and final export.
+
+---
+
+## 5. UV Layout & Texel Density Rules
+- **Single Texture Atlas:** All UV shells across the entire combined 3D model must be mapped onto **one unified texture atlas** positioned strictly within the `0–1` (`1:1`) UV square.
+- **Manual Unwrapping & Seams:** Unwrap shells manually using deliberate seams placed along natural geological and structural boundaries (cliff base creases, boulder fracture edges, fire-pit base, horizon seam). **Do not use automated/Smart UV Project** unwrapping.
+- **Zero Overlap:** Ensure zero overlapping UV islands so baked lighting and Ambient Occlusion remain artifact-free.
+- **Prioritized Texel Density:** Allocate larger UV space to high-detail focal areas (the central anthropomorphic pictograph panel, the `10:30` marked wedge boulder, the central stone fire ring, and the Milky Way arch on the sky dome) and proportionally smaller UV space to uniform dirt expanses and distant low-detail rocks so no pictographs, stars, or rock textures appear blurry or pixelated.
+
+---
+
+## 6. PBR Material, Baking & Texture Optimization
+- **Single-Material Assignment:** Assign **exactly one Principled BSDF PBR material** to the final combined mesh upon export.
+- **Baked Lighting & Ambient Occlusion:**
+  - Bake realistic **Ambient Occlusion (AO)** shadows from the full scene geometry (under angular talus boulders, between fire-ring stones, beneath desert shrubs, and along cliff crevices) and connect via the `glTF Material Output` node in Blender.
+  - Bake the nocturnal illumination directly into the maps: soft starlight and warm horizon airglow bounce (`#8C6239` / `#5C432C`) illuminating the sandstone cliff face and foreground boulders, paired with an **`Emissive` map** for the Milky Way galactic core (dust lanes, pink/magenta nebulae, dense starfield) and the emerald-green/amber horizon aurora glow (`#4E8A48` / `#C48A2C`).
+- **Texture Resolution & File Format:**
+  - Export all baked PBR maps (`Base Color`, `Normal`, `Roughness`, `Metallic`, `Ambient Occlusion`, and `Emissive`) at **`2048 × 2048 px` (2K) or smaller**.
+  - Because the scene uses solid terrain, rock, foliage cards/clusters, and sky dome geometry without glass transparency, convert **all texture maps to `.jpg` (at ~60% quality) or `.webp`** to keep the `.glb` file size lightweight. *(If alpha-cutout foliage cards are used for desert scrub, export `Base Color` as an optimized `.png` at 2K or less; otherwise model low-poly solid shrub clusters to stay 100% `.jpg`/`.webp`.)*[cite: 3]
+
+---
+
+## 7. Origin, Transforms & GLB Export Checklist
+1. **Model Origin & Placement:** Position the combined model so its lowest base plane rests flat on `Z = 0` at the world grid origin `(0.0, 0.0, 0.0)`, with the pivot/rotation point centered at the base of the central clearing.
+2. **Freeze Transforms:** Apply all Location, Rotation, and Scale transforms (`Ctrl+A → All Transforms`) so Location = `(0, 0, 0)`, Rotation = `(0, 0, 0)`, and Scale = `(1, 1, 1)`.
+3. **Clear History / Modifiers:** Apply all active modifiers and clear modifier/construction history so clean static mesh data remains.
+4. **Export Settings (`File → Export → glTF 2.0 (.glb)`):**
+   - **Format:** `glTF Binary (.glb)`
+   - **Include:** Selected Objects (the single merged scene mesh)
+   - **Transform:** `+Y Up` enabled
+   - **Data → Mesh:** Apply Modifiers, UVs, Normals enabled
+   - **Data → Material:** Materials `Export`, Images `Automatic` (embedding the optimized 2K JPG/WEBP textures)
+   - **Compression:** Optional Draco mesh compression enabled for web delivery.
+
+```
